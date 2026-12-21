@@ -1,0 +1,618 @@
+{
+  "schema": 1,
+  "page": "command",
+  "period": "30",
+  "source_sha256": {
+    "sales": "c00e50ee1cdeb26de33a582367aab1e1c66ff107c55a375f0d04805b47e0af9e",
+    "risk": "3f177f54200f76d3eb18b6de8511835498209744ea08016ffb4e8e393ad2afa9"
+  },
+  "result": {
+    "current": {
+      "sales": 659112.8599999768,
+      "units": 8294,
+      "tx": 9162,
+      "margin": 0.41958547129544826,
+      "rows": 8811,
+      "stores": 40,
+      "sku": 1538,
+      "coverage": 30,
+      "risk": 102,
+      "inventory_review": 10882,
+      "unknown_inventory": 10183,
+      "stock": 55476,
+      "target": 5563,
+      "reorder": 138,
+      "avg_daily": 272.89285714284654
+    },
+    "previous": {
+      "sales": 1053127.3399999524,
+      "units": 12683,
+      "tx": 14048,
+      "margin": 0.4183818169605043,
+      "rows": 13491,
+      "stores": 40,
+      "sku": 1841,
+      "coverage": 30,
+      "risk": 102,
+      "inventory_review": 10882,
+      "unknown_inventory": 10183,
+      "stock": 55476,
+      "target": 5563,
+      "reorder": 138,
+      "avg_daily": 272.89285714284654
+    },
+    "trend": [
+      {
+        "label": "Mar 26",
+        "value": 20123.49000000001
+      },
+      {
+        "label": "Mar 27",
+        "value": 32664.740000000103
+      },
+      {
+        "label": "Mar 28",
+        "value": 45656.60999999999
+      },
+      {
+        "label": "Mar 29",
+        "value": 20417.940000000024
+      },
+      {
+        "label": "Mar 30",
+        "value": 14857.989999999982
+      },
+      {
+        "label": "Mar 31",
+        "value": 18293.809999999998
+      },
+      {
+        "label": "Apr 01",
+        "value": 22854.910000000047
+      },
+      {
+        "label": "Apr 02",
+        "value": 25589.39000000006
+      },
+      {
+        "label": "Apr 03",
+        "value": 43981.880000000005
+      },
+      {
+        "label": "Apr 04",
+        "value": 60039.589999999844
+      },
+      {
+        "label": "Apr 05",
+        "value": 18301.300000000003
+      },
+      {
+        "label": "Apr 06",
+        "value": 13607.699999999979
+      },
+      {
+        "label": "Apr 07",
+        "value": 16059.249999999987
+      },
+      {
+        "label": "Apr 08",
+        "value": 14910.28999999999
+      },
+      {
+        "label": "Apr 09",
+        "value": 19293.960000000006
+      },
+      {
+        "label": "Apr 10",
+        "value": 23229.980000000047
+      },
+      {
+        "label": "Apr 11",
+        "value": 36806.51000000005
+      },
+      {
+        "label": "Apr 12",
+        "value": 21345.700000000026
+      },
+      {
+        "label": "Apr 13",
+        "value": 11559.899999999992
+      },
+      {
+        "label": "Apr 14",
+        "value": 12036.139999999989
+      },
+      {
+        "label": "Apr 15",
+        "value": 13121.089999999984
+      },
+      {
+        "label": "Apr 16",
+        "value": 17736.199999999993
+      },
+      {
+        "label": "Apr 17",
+        "value": 21820.130000000037
+      },
+      {
+        "label": "Apr 18",
+        "value": 30513.96000000009
+      },
+      {
+        "label": "Apr 19",
+        "value": 16316.259999999986
+      },
+      {
+        "label": "Apr 20",
+        "value": 10706.33999999999
+      },
+      {
+        "label": "Apr 21",
+        "value": 11216.639999999992
+      },
+      {
+        "label": "Apr 22",
+        "value": 10858.799999999992
+      },
+      {
+        "label": "Apr 23",
+        "value": 16101.65999999999
+      },
+      {
+        "label": "Apr 24",
+        "value": 19090.700000000004
+      }
+    ],
+    "breakdown": [
+      {
+        "name": "Scholar Footwear",
+        "value": 431016.85999999323,
+        "previous": 706845.3999999777
+      },
+      {
+        "name": "Femme Footwear",
+        "value": 196890.35999999888,
+        "previous": 293622.4099999961
+      },
+      {
+        "name": "Junior Apparel",
+        "value": 31205.640000000767,
+        "previous": 52659.529999999555
+      }
+    ],
+    "detail": [
+      {
+        "store": "STR-1080",
+        "product_id": "PROD-100805",
+        "product_name": "PROD-102578 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 6,
+        "reorder_qty": 5,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.39285714285714285,
+        "prior_daily_demand": 0.14285714285714285
+      },
+      {
+        "store": "STR-1235",
+        "product_id": "PROD-100803",
+        "product_name": "PROD-102577 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 6,
+        "reorder_qty": 5,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.42857142857142855,
+        "prior_daily_demand": 0.14285714285714285
+      },
+      {
+        "store": "STR-1338",
+        "product_id": "PROD-100805",
+        "product_name": "PROD-102578 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 6,
+        "reorder_qty": 5,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.42857142857142855,
+        "prior_daily_demand": 0.07142857142857142
+      },
+      {
+        "store": "STR-1044",
+        "product_id": "PROD-100805",
+        "product_name": "PROD-102578 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 2,
+        "target_stock": 6,
+        "reorder_qty": 4,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.39285714285714285,
+        "prior_daily_demand": 0.42857142857142855
+      },
+      {
+        "store": "STR-1044",
+        "product_id": "PROD-100803",
+        "product_name": "PROD-102577 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 2,
+        "target_stock": 5,
+        "reorder_qty": 3,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.35714285714285715,
+        "prior_daily_demand": 0.07142857142857142
+      },
+      {
+        "store": "STR-1080",
+        "product_id": "PROD-100804",
+        "product_name": "PROD-102576 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 4,
+        "reorder_qty": 3,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.2857142857142857,
+        "prior_daily_demand": 0.14285714285714285
+      },
+      {
+        "store": "STR-1194",
+        "product_id": "PROD-177189",
+        "product_name": "PROD-182472 SEG-518722 Junior Apparel Printed Tees Varied",
+        "division": "Junior Apparel",
+        "on_hand": 1,
+        "target_stock": 4,
+        "reorder_qty": 3,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.25,
+        "prior_daily_demand": 0.07142857142857142
+      },
+      {
+        "store": "STR-1369",
+        "product_id": "PROD-100805",
+        "product_name": "PROD-102578 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 2,
+        "target_stock": 5,
+        "reorder_qty": 3,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.35714285714285715,
+        "prior_daily_demand": 0.10714285714285714
+      },
+      {
+        "store": "STR-1006",
+        "product_id": "PROD-100805",
+        "product_name": "PROD-102578 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 3,
+        "target_stock": 5,
+        "reorder_qty": 2,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.32142857142857145,
+        "prior_daily_demand": 0.32142857142857145
+      },
+      {
+        "store": "STR-1010",
+        "product_id": "PROD-159907",
+        "product_name": "PROD-155366 SEG-513122 Scholar Footwear Trailblazer Equilibrium",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 3,
+        "reorder_qty": 2,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.17857142857142858,
+        "prior_daily_demand": 0.14285714285714285
+      },
+      {
+        "store": "STR-1044",
+        "product_id": "PROD-100804",
+        "product_name": "PROD-102576 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 3,
+        "reorder_qty": 2,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.21428571428571427,
+        "prior_daily_demand": 0.2857142857142857
+      },
+      {
+        "store": "STR-1082",
+        "product_id": "PROD-100805",
+        "product_name": "PROD-102578 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 3,
+        "target_stock": 5,
+        "reorder_qty": 2,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.35714285714285715,
+        "prior_daily_demand": 0.2857142857142857
+      },
+      {
+        "store": "STR-1107",
+        "product_id": "PROD-100804",
+        "product_name": "PROD-102576 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 3,
+        "reorder_qty": 2,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.21428571428571427,
+        "prior_daily_demand": 0.07142857142857142
+      },
+      {
+        "store": "STR-1148",
+        "product_id": "PROD-100805",
+        "product_name": "PROD-102578 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 3,
+        "target_stock": 5,
+        "reorder_qty": 2,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.35714285714285715,
+        "prior_daily_demand": 0.07142857142857142
+      },
+      {
+        "store": "STR-1198",
+        "product_id": "PROD-100805",
+        "product_name": "PROD-102578 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 3,
+        "reorder_qty": 2,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.21428571428571427,
+        "prior_daily_demand": 0.17857142857142858
+      },
+      {
+        "store": "STR-1198",
+        "product_id": "PROD-146823",
+        "product_name": "PROD-174393 SEG-517035 Junior Apparel Cozy Trousers Varied",
+        "division": "Junior Apparel",
+        "on_hand": 1,
+        "target_stock": 3,
+        "reorder_qty": 2,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.17857142857142858,
+        "prior_daily_demand": 0.03571428571428571
+      },
+      {
+        "store": "STR-1198",
+        "product_id": "PROD-153837",
+        "product_name": "PROD-134080 SEG-507545 Junior Apparel Light Shells Varied",
+        "division": "Junior Apparel",
+        "on_hand": 1,
+        "target_stock": 3,
+        "reorder_qty": 2,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.17857142857142858,
+        "prior_daily_demand": 0.07142857142857142
+      },
+      {
+        "store": "STR-1198",
+        "product_id": "PROD-160240",
+        "product_name": "PROD-135991 SEG-508104 Junior Apparel Gift Bundles Varied",
+        "division": "Junior Apparel",
+        "on_hand": 1,
+        "target_stock": 3,
+        "reorder_qty": 2,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.17857142857142858,
+        "prior_daily_demand": 0
+      },
+      {
+        "store": "STR-1198",
+        "product_id": "PROD-163285",
+        "product_name": "PROD-184555 SEG-519256 Junior Apparel Printed Tees Varied",
+        "division": "Junior Apparel",
+        "on_hand": 1,
+        "target_stock": 3,
+        "reorder_qty": 2,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.17857142857142858,
+        "prior_daily_demand": 0.03571428571428571
+      },
+      {
+        "store": "STR-1198",
+        "product_id": "PROD-177188",
+        "product_name": "PROD-182469 SEG-518722 Junior Apparel Printed Tees Varied",
+        "division": "Junior Apparel",
+        "on_hand": 1,
+        "target_stock": 3,
+        "reorder_qty": 2,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.17857142857142858,
+        "prior_daily_demand": 0.03571428571428571
+      },
+      {
+        "store": "STR-1219",
+        "product_id": "PROD-100804",
+        "product_name": "PROD-102576 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 3,
+        "reorder_qty": 2,
+        "risk_status": "Critical",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.21428571428571427,
+        "prior_daily_demand": 0.14285714285714285
+      },
+      {
+        "store": "STR-1006",
+        "product_id": "PROD-100449",
+        "product_name": "PROD-100825 SEG-500112 Heritage Footwear Flight Classic Zephyr",
+        "division": "Femme Footwear",
+        "on_hand": 1,
+        "target_stock": 2,
+        "reorder_qty": 1,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.14285714285714285,
+        "prior_daily_demand": 0
+      },
+      {
+        "store": "STR-1006",
+        "product_id": "PROD-121534",
+        "product_name": "PROD-102950 SEG-500406 Scholar Footwear Court Casual Trident",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 2,
+        "reorder_qty": 1,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.10714285714285714,
+        "prior_daily_demand": 0
+      },
+      {
+        "store": "STR-1006",
+        "product_id": "PROD-154468",
+        "product_name": "PROD-178956 SEG-518010 Femme Footwear Trailblazer Swift Run",
+        "division": "Femme Footwear",
+        "on_hand": 1,
+        "target_stock": 2,
+        "reorder_qty": 1,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.10714285714285714,
+        "prior_daily_demand": 0.03571428571428571
+      },
+      {
+        "store": "STR-1006",
+        "product_id": "PROD-175042",
+        "product_name": "PROD-152486 SEG-512304 Scholar Footwear Court Casual Zephyr",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 2,
+        "reorder_qty": 1,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.10714285714285714,
+        "prior_daily_demand": 0
+      },
+      {
+        "store": "STR-1006",
+        "product_id": "PROD-178786",
+        "product_name": "PROD-138451 SEG-508726 Scholar Footwear Trailblazer Summit",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 2,
+        "reorder_qty": 1,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.10714285714285714,
+        "prior_daily_demand": 0.03571428571428571
+      },
+      {
+        "store": "STR-1006",
+        "product_id": "PROD-179268",
+        "product_name": "PROD-148791 SEG-511386 Femme Footwear Trailblazer Equilibrium",
+        "division": "Femme Footwear",
+        "on_hand": 1,
+        "target_stock": 2,
+        "reorder_qty": 1,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.10714285714285714,
+        "prior_daily_demand": 0
+      },
+      {
+        "store": "STR-1006",
+        "product_id": "PROD-183507",
+        "product_name": "PROD-112525 SEG-502382 Scholar Footwear Modern Legend Summit",
+        "division": "Scholar Footwear",
+        "on_hand": 1,
+        "target_stock": 2,
+        "reorder_qty": 1,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.10714285714285714,
+        "prior_daily_demand": 0.03571428571428571
+      },
+      {
+        "store": "STR-1006",
+        "product_id": "PROD-183814",
+        "product_name": "PROD-103479 SEG-500475 Femme Footwear Trailblazer Zephyr",
+        "division": "Femme Footwear",
+        "on_hand": 1,
+        "target_stock": 2,
+        "reorder_qty": 1,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.14285714285714285,
+        "prior_daily_demand": 0.10714285714285714
+      },
+      {
+        "store": "STR-1010",
+        "product_id": "PROD-157711",
+        "product_name": "PROD-121888 SEG-504415 Junior Apparel Printed Tees Varied",
+        "division": "Junior Apparel",
+        "on_hand": 1,
+        "target_stock": 2,
+        "reorder_qty": 1,
+        "risk_status": "Low stock",
+        "inventory_evidence": "legacy_reported",
+        "inventory_observed": null,
+        "avg_daily_demand": 0.10714285714285714,
+        "prior_daily_demand": 0
+      }
+    ],
+    "context": {
+      "topDriver": "Scholar Footwear",
+      "topShare": 0.6539348359854614,
+      "avgDaily": 6.892857142857142,
+      "stock": 39,
+      "dimension": "division",
+      "canDrill": true,
+      "signal": "sales",
+      "comparisonAvailable": true,
+      "currentStart": "2026-03-26",
+      "currentEnd": "2026-04-24"
+    }
+  }
+}

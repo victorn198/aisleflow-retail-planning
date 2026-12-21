@@ -10,18 +10,22 @@ All divisions declined: Scholar Footwear -39.0%, Femme Footwear -32.9%, and Juni
 
 Across the full history, Scholar Footwear generates USD 7.34M, 70.0% of modeled sales. This concentration explains why its absolute movement dominates the network result, but the broad decline means it is not the only affected division.
 
-Inventory is the immediate operating risk: 35,724 rows are classified as Excess (70.8%), while 797 are Out of stock and 541 Critical. The risk queue contains negative on-hand values, so those records require inventory reconciliation before a purchase order is issued.
+## Inventory decision
 
-Data-quality note: the sales mart contains negative sales, units, and COGS rows, consistent with possible returns or adjustments but not explicitly documented by the source. Demand features also contain negative values in 114-133 rows. These records must be classified upstream before operational use; they are not silently removed from the historical mart.
+Of 50,447 store–product positions, **10,183 have unknown stock**: the old snapshot did not distinguish missing from observed zero. Another **699 need data review** because their known balance or current demand is negative. Neither group gets a replenishment quantity. Among eligible positions, **102** have a positive 14-day coverage gap (**138 scenario units**): 84 low-stock positions account for 87 units; 18 critical positions account for 51. No stockout is confirmed in this snapshot. These are not sales, savings or orders.
+
+A negative demand feature occurs on 260 positions across current units/day, previous units/day or recent sales. That is a diagnostic, not another 260 positions to add to the queue. The sales mart contains 5,827 rows with negative sales, units or COGS; the source does not establish whether each event was a return or adjustment. [Audit](DATA_AUDIT.md) · [Snapshot migration and limitations](SNAPSHOT_REBUILD.md).
 
 ## Forecast decision
 
-The moving-average 28-day baseline remains selected. On 270 rolling holdout observations it achieved RMSE 280.01 and WAPE 47.3%, while the linear-trend candidate achieved RMSE 280.84 and WAPE 49.3%. The candidate did not improve the baseline and is not promoted.
+There are 326 observed sales dates over 328 calendar days; 27 November and 25 December 2025 have no records. In the [next observed date evaluation](../public/data/forecast_evaluation.json), the 28-day moving average beat the linear trend on 270 holdouts (RMSE 280.01 vs 280.84 units; WAPE 47.3% vs 49.3%).
+
+The [28-calendar-day network benchmark](../public/data/forecast_horizon28.json) answers a different question. Repeating the prior week, selected on development data, scored 36.43% WAPE versus 46.16% for the moving average across the three final 28-day windows. It was not deployed: this is retrospective network evidence, not validation by store or SKU.
 
 ## Recommended action sequence
 
 1. Diagnose the broad 30-day volume decline by store, channel, and active assortment before changing margin or pricing policy.
-2. Reconcile negative stock and out-of-stock records, starting with the highest reorder quantities.
+2. Confirm unknown stock with a physical count and reconcile negative balances separately; only then evaluate a coverage gap.
 3. Review Excess inventory separately from service risk; do not use one total to make both decisions.
 4. Prioritize Scholar Footwear in absolute-impact analysis while retaining division-specific rates.
 5. Use the 28-day moving-average forecast as a planning signal, not as an automatic purchase order.

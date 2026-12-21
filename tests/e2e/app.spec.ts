@@ -20,7 +20,7 @@ test('shows full history and snapshot metrics honestly',async({page})=>{
 })
 
 test('operations lab exposes five distinct inventory lenses',async({page})=>{
-  test.setTimeout(120000);await page.goto('/');await expect(page.getByText('What needs an owner today')).toBeVisible({timeout:90000});await page.getByRole('tab',{name:'Coverage'}).click();await expect(page.getByText('Does current stock cover target?')).toBeVisible();await page.getByRole('tab',{name:'Drivers'}).click();await expect(page.getByText('Which divisions moved sales?')).toBeVisible();await page.getByRole('tab',{name:'Variability'}).click();await expect(page.getByText('Stable or irregular sales?')).toBeVisible();await page.getByRole('tab',{name:'Scenario'}).click();await expect(page.getByText('Linear 12-day sensitivity; not a purchase order.')).toBeVisible()
+  test.setTimeout(120000);await page.goto('/');await expect(page.getByText('What needs an owner today')).toBeVisible({timeout:90000});await page.getByRole('tab',{name:'Coverage'}).click();await expect(page.getByText('Does current stock cover target?')).toBeVisible();await page.getByRole('tab',{name:'Drivers'}).click();await expect(page.getByText('Which divisions moved sales?')).toBeVisible();await page.getByRole('tab',{name:'Variability'}).click();await expect(page.getByText('Stable or irregular sales?')).toBeVisible();await page.getByRole('tab',{name:'Scenario'}).click();await expect(page.getByText(/12-day store\/SKU sensitivity.*positions eligible.*Not a purchase order/i)).toBeVisible()
 })
 
 test('every secondary page exposes five page-specific and distinct lenses',async({page})=>{
@@ -31,6 +31,8 @@ test('does not present static KPIs when the sales mart cannot load',async({page}
   test.setTimeout(120000)
   await page.route('**/data/mart_sales_daily.parquet',route=>route.abort())
   await page.goto('/')
+  await page.locator('[data-result-source="prepared"]').waitFor()
+  await page.getByRole('button',{name:'7 days',exact:true}).click()
   await expect(page.locator('.query-error')).toBeVisible({timeout:90000})
   await expect(page.locator('.metric-card')).toHaveCount(0)
   await expect(page.locator('.ops-lab')).toHaveCount(0)

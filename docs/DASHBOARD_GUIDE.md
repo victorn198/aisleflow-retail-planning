@@ -4,7 +4,7 @@
 
 AisleFlow was built for retail planning teams that must decide where to act before a stockout or overstock becomes visible in financial reporting. The Mendeley dataset was chosen because it combines licensed transaction and stock records across stores, products, categories, divisions, and channels. That creates a realistic grain-reconciliation problem rather than a decorative sales dashboard.
 
-The architecture separates sales from inventory, uses DuckDB and dbt for reproducible transformations, Parquet for compact delivery, and a static React application with browser-side DuckDB-WASM. This keeps the portfolio demo free to host while preserving a credible path to ERP integration.
+The [Python/DuckDB build](../pipeline/CONTEXT.md) writes separate sales and inventory Parquet files for the static React app, which queries them with DuckDB-WASM. The [dbt projection](../models/mart_inventory_risk.sql) is separate from this build. For a concrete decision, start with [two store–product cases](DEMO_GUIDE.md#two-positions-two-actions).
 
 ## Operating workflow
 
@@ -21,20 +21,22 @@ The architecture separates sales from inventory, uses DuckDB and dbt for reprodu
 
 | Indicator | Why it was chosen | Calculation and grain | Correct interpretation |
 |---|---|---|---|
-| Net sales | Measures commercial output | Sum of source sales amount at transaction-line grain | Revenue after source return logic; not cash collected |
+| Net sales | Measures commercial output | Sum of source sales amount at transaction-line grain | Sales as recorded, including negative values. The daily mart does not identify each underlying event; not cash collected. |
 | Units sold | Connects value with physical demand | Sum of sold quantity | Demand volume; negative quantities can represent returns |
 | Transactions | Measures shopping activity | Sum of source transaction counts | Transaction frequency, not unique customers |
 | Gross margin | Adds economic quality to volume | (sales - COGS) / sales | Gross contribution before operating costs |
 | Current stock | Establishes supply available now | Latest on-hand quantity by store and product | Snapshot quantity, not network-wide availability |
-| Average daily demand | Normalizes recent velocity | Last 28 source days of units / 28 | Planning signal, not a causal forecast |
-| Target stock | Makes the service assumption explicit | Average daily demand × 14 cover days | Scenario target, not an official policy |
+| Average daily demand | Normalizes recent velocity | Signed units in the last 28 calendar days / 28 | Planning signal, not a causal forecast |
+| Target stock | Makes the service assumption explicit | Eligible demand × 14 cover days, rounded up | Scenario target, not an official policy |
 | Reorder quantity | Translates the gap into a candidate action | max(target stock - on hand, 0) | Suggested scenario units before supplier constraints |
 | At-risk positions | Prioritizes exceptions | Count of store-product rows classified out of stock, critical, or low stock | Number of positions, not number of products |
-| Risk status | Converts cover into an operating state | Out of stock; below 7 days critical; below 14 low; above 45 excess; otherwise healthy | Rule-based triage |
+| Risk status | Converts cover into an operating state | Out of stock; below 7 days critical; below 14 low; above 45 excess; otherwise healthy | Unknown or negative inputs are handled before this coverage rule |
 | Stores / Products / Rows modeled | Exposes scope | Distinct stores, products, and source records | Data coverage only |
 | Coverage days | Exposes historical depth | Maximum date - minimum date + 1 | Horizon available for validation |
 
-Card comparisons use the previous non-overlapping half-window. For risk metrics, a decrease is favorable; for sales, units, transactions, and margin, an increase is favorable.
+For the 7-, 30- and 90-day sales views, compare with the immediately preceding non-overlapping period of the same length when available. Stock is a snapshot, not an inventory time series; do not infer a change in stock risk between sales periods.
+
+**Reconcile before simulating.** A negative balance or unverified legacy zero is not available stock. Confirm physical quantity before using it in a replenishment decision. In the [worked example](DEMO_GUIDE.md#two-positions-two-actions), six units of cover would be relevant only if the balance really were zero.
 
 ## Page-by-page reference
 
@@ -46,18 +48,18 @@ Card comparisons use the previous non-overlapping half-window. For risk metrics,
 - **Sales pulse:** detects spikes, seasonality, returns, or operational breaks hidden by totals.
 - **Division contribution:** shows which divisions explain current value and therefore where planning effort has the largest exposure.
 - **Priority queue:** lists product, store, division, on-hand, target, reorder quantity, and status. It is the action surface.
-- **Action:** start with out-of-stock and critical rows, then validate lead time and supplier constraints.
+- **Action:** route unknown or negative balances to reconciliation; review eligible coverage gaps separately.
 
 ### 2. Demand Forecast
 
 **Purpose:** estimate the volume operations should prepare for over the next 28 days.
 
 - **KPI row:** recent sales, units, transactions, and margin provide planning context.
-- **28-day baseline forecast:** extends the recent moving average because it is transparent and won the rolling-origin comparison against the linear-trend candidate.
+- **28-day baseline forecast:** extends the recent average. It beat a linear trend for the next observed sales date, not necessarily the next calendar day.
 - **Demand by division:** identifies where expected volume is concentrated.
 - **Forecast context:** shows category-level evidence supporting the forecast.
-- **Model governance:** the candidate replaces the baseline only if temporal RMSE improves by at least 5%. The evaluation artifact is public/data/forecast_evaluation.json.
-- **Action:** use the forecast as a range input; do not order from a point estimate alone.
+- **Model governance:** the [next observed date evaluation](../public/data/forecast_evaluation.json) and the [28-calendar-day benchmark](../public/data/forecast_horizon28.json) answer different questions. The latter favors repeating the prior week on three final windows; it is a benchmark, not the dashboard forecast.
+- **Action:** use the forecast as a planning input; it is not an uncertainty interval or an order instruction.
 
 ### 3. Inventory Risk
 

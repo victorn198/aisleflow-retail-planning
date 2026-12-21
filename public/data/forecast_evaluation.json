@@ -17,5 +17,10 @@
     "wape": 0.4934367320671635
   },
   "candidate_improvement": -0.002938142126698554,
-  "selected_model": "moving_average_28d"
+  "selected_model": "moving_average_28d",
+  "source_sales_sha256": "c00e50ee1cdeb26de33a582367aab1e1c66ff107c55a375f0d04805b47e0af9e",
+  "evaluation_horizon": "next_observed_sales_date",
+  "scope": "network",
+  "calendar_days": 328,
+  "observed_days": 326
 }

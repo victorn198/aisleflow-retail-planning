@@ -1,11 +1,9 @@
-# Decision interface | change a retail interaction
+# Interface | planned opening and live decisions
 
-**Inputs.** [Dashboard contract](types.ts), [metric definitions](../docs/METRIC_CATALOG.md), and [published data products](../public/data/). For a filter or drill, start with [queryMart.ts](queryMart.ts); for replenishment controls start with [innovation.tsx](innovation.tsx). Do not load raw CSVs or refit forecasting models for an interface-only change.
+**Inputs.** The [opening artifact](../public/data/planning-opening.json) is only for unfiltered Command / last 30 days. [Provenance](../public/data/snapshot_provenance.json) records the two mart hashes. The [shared SQL](martQuery.ts) defines all scopes; [metric definitions](../docs/METRIC_CATALOG.md) explain what those numbers mean. For replenishment, start at the [store–product calculation](positionScenario.ts).
 
-**Process.**
-1. Trace one action from its control, through the query or local calculation, to the value shown. Keep a scenario distinct from the observed inventory and demand.
-2. Change the owning component, query, or [localized copy](i18n.ts). Use the [dashboard guide](../docs/DASHBOARD_GUIDE.md) to compare the intended page and filter behavior.
+**Process.** [The app](App.tsx) checks the [prepared opening](planningOpening.ts) before showing it. If missing or stale it computes the live query or displays an explicit, retryable error. On any data interaction it queries the local [DuckDB client](duckdbClient.ts) and stays live, including after reset. Division/store/SKU scope affects inventory; sales period/channel do not turn a snapshot into historical observations.
 
-**Outputs.** Updated source and focused tests for the affected interaction; when requested, `npm run build` produces the local `dist/` preview. Publish/deploy is a separate operation.
+**Outputs.** Bilingual retail views, keyboard/touch drills and the locally built `dist/`. Local build and publishing are distinct. The [runtime recipe](../scripts/vendor/duckdb/README.md) pins its assets; build staging allowlists the reviewed outputs.
 
-**Check.** After installing the locked dependencies, run `npm test` for analytical helpers. For a visible interaction use the [browser checks](../tests/e2e/app.spec.ts) with `npm run test:e2e` instead of treating a helper test as proof the control works.
+**Check.** `npm ci && npm test && npm run build`, then `npx playwright install chromium && npm run test:e2e`. This exercises the built site, not the development server. For a managed local browser set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its full executable path. The [opening parity test](../tests/e2e/opening.spec.ts) checks prepared vs live results and blocks third-party requests; [keyboard/retry tests](../tests/e2e/decision-access.spec.ts) cover mobile and desktop.

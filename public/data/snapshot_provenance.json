@@ -1,0 +1,45 @@
+{
+  "kind": "reviewed_legacy_migration",
+  "source_commit": "d3b7b2a23b37abc2225f5eb9d7e8f74c02db6513",
+  "input_sha256": {
+    "mart_sales_daily.parquet": "c00e50ee1cdeb26de33a582367aab1e1c66ff107c55a375f0d04805b47e0af9e",
+    "mart_inventory_risk.parquet": "6a62e203d3dc706a2f6b7a3e830da9b4aff1661a1f168572dc45a92466e85923",
+    "dashboard.json": "c80c9ea23a8eeefbb5ad2eaeec370977fc03227acd83e1f53bad4cc507822123"
+  },
+  "dataset_doi": "10.17632/27x8mjm8k4.1",
+  "upstream_raw_verified": false,
+  "note": "Sales Parquet unchanged. Recomputed consecutive demand windows from that mart. Supplied nonzero on-hand balances retained; legacy zero cannot distinguish missing from observed. No new raw inventory observations or orders were created.",
+  "risk_status_counts": [
+    {
+      "status": "Critical",
+      "positions": 18
+    },
+    {
+      "status": "Excess",
+      "positions": 35611
+    },
+    {
+      "status": "Healthy",
+      "positions": 3852
+    },
+    {
+      "status": "Low stock",
+      "positions": 84
+    },
+    {
+      "status": "Review data",
+      "positions": 699
+    },
+    {
+      "status": "Unknown inventory",
+      "positions": 10183
+    }
+  ],
+  "sales_mart_rows": 123928,
+  "inventory_positions": 50447,
+  "output_sha256": {
+    "mart_sales_daily.parquet": "c00e50ee1cdeb26de33a582367aab1e1c66ff107c55a375f0d04805b47e0af9e",
+    "mart_inventory_risk.parquet": "3f177f54200f76d3eb18b6de8511835498209744ea08016ffb4e8e393ad2afa9",
+    "dashboard.json": "eeb810b937d4637565642cdd86650773fb4c6cd54036c33c1dd5380f57648539"
+  }
+}
