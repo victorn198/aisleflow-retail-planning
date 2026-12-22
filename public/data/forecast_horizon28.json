@@ -1,0 +1,208 @@
+{
+  "source": "public/data/mart_sales_daily.parquet",
+  "target": "Network-wide daily net units; signed source activity, not unconstrained demand.",
+  "first_history_date": "2025-06-01",
+  "last_history_date": "2026-04-24",
+  "horizon_days": 28,
+  "calendar_days": 328,
+  "observed_days": 326,
+  "absent_dates": [
+    "2025-11-27",
+    "2025-12-25"
+  ],
+  "scheduled_origins": 9,
+  "origins": 6,
+  "development_origins": 3,
+  "holdout_origins": 3,
+  "skipped_origins": [
+    {
+      "phase": "development",
+      "origin": "2025-11-07",
+      "first_day": "2025-11-08",
+      "last_day": "2025-12-05",
+      "missing_dates_in_input_or_target": [
+        "2025-11-27"
+      ]
+    },
+    {
+      "phase": "development",
+      "origin": "2025-12-05",
+      "first_day": "2025-12-06",
+      "last_day": "2026-01-02",
+      "missing_dates_in_input_or_target": [
+        "2025-11-27",
+        "2025-12-25"
+      ]
+    },
+    {
+      "phase": "development",
+      "origin": "2026-01-02",
+      "first_day": "2026-01-03",
+      "last_day": "2026-01-30",
+      "missing_dates_in_input_or_target": [
+        "2025-12-25"
+      ]
+    }
+  ],
+  "selection_rule": "Promote challenger in this benchmark only if development RMSE improves by at least 5%.",
+  "development": {
+    "moving_average_28d": {
+      "days": 84,
+      "mae_units": 173.81292517006804,
+      "rmse_units": 221.96680935622408,
+      "wape": 0.47150930774376604
+    },
+    "seasonal_naive_7d": {
+      "days": 84,
+      "mae_units": 89.91666666666667,
+      "rmse_units": 132.36785863645298,
+      "wape": 0.24392055546584854
+    }
+  },
+  "development_challenger_rmse_gain": 0.40365922715939917,
+  "selected_on_development": "seasonal_naive_7d",
+  "holdout": {
+    "moving_average_28d": {
+      "days": 84,
+      "mae_units": 157.8843537414966,
+      "rmse_units": 222.57340473020867,
+      "wape": 0.46156982265289787
+    },
+    "seasonal_naive_7d": {
+      "days": 84,
+      "mae_units": 124.60714285714286,
+      "rmse_units": 173.63847911269963,
+      "wape": 0.36428496850311487
+    }
+  },
+  "selected_holdout_scores": {
+    "days": 84,
+    "mae_units": 124.60714285714286,
+    "rmse_units": 173.63847911269963,
+    "wape": 0.36428496850311487
+  },
+  "limits": "Retrospective network benchmark, not a deployment decision, SKU forecast, service-level forecast or prospective validation.",
+  "folds": [
+    {
+      "phase": "development",
+      "origin": "2025-08-15",
+      "first_day": "2025-08-16",
+      "last_day": "2025-09-12",
+      "scores": {
+        "moving_average_28d": {
+          "days": 28,
+          "mae_units": 184.6173469387755,
+          "rmse_units": 250.0938089303814,
+          "wape": 0.36050531517439954
+        },
+        "seasonal_naive_7d": {
+          "days": 28,
+          "mae_units": 166.53571428571428,
+          "rmse_units": 196.68384711075214,
+          "wape": 0.32519701513355187
+        }
+      }
+    },
+    {
+      "phase": "development",
+      "origin": "2025-09-12",
+      "first_day": "2025-09-13",
+      "last_day": "2025-10-10",
+      "scores": {
+        "moving_average_28d": {
+          "days": 28,
+          "mae_units": 232.1275510204082,
+          "rmse_units": 249.81286618636142,
+          "wape": 0.7685433875572223
+        },
+        "seasonal_naive_7d": {
+          "days": 28,
+          "mae_units": 46.32142857142857,
+          "rmse_units": 67.0274464039066,
+          "wape": 0.1533640770958969
+        }
+      }
+    },
+    {
+      "phase": "development",
+      "origin": "2025-10-10",
+      "first_day": "2025-10-11",
+      "last_day": "2025-11-07",
+      "scores": {
+        "moving_average_28d": {
+          "days": 28,
+          "mae_units": 104.6938775510204,
+          "rmse_units": 151.17675743908492,
+          "wape": 0.3588479093436861
+        },
+        "seasonal_naive_7d": {
+          "days": 28,
+          "mae_units": 56.892857142857146,
+          "rmse_units": 96.88413551395148,
+          "wape": 0.19500550863018729
+        }
+      }
+    },
+    {
+      "phase": "holdout",
+      "origin": "2026-01-30",
+      "first_day": "2026-01-31",
+      "last_day": "2026-02-27",
+      "scores": {
+        "moving_average_28d": {
+          "days": 28,
+          "mae_units": 161.11734693877548,
+          "rmse_units": 264.0176560461092,
+          "wape": 0.4727819864059645
+        },
+        "seasonal_naive_7d": {
+          "days": 28,
+          "mae_units": 172.0,
+          "rmse_units": 244.23422598574743,
+          "wape": 0.5047159924544121
+        }
+      }
+    },
+    {
+      "phase": "holdout",
+      "origin": "2026-02-27",
+      "first_day": "2026-02-28",
+      "last_day": "2026-03-27",
+      "scores": {
+        "moving_average_28d": {
+          "days": 28,
+          "mae_units": 125.92857142857143,
+          "rmse_units": 197.44377913311766,
+          "wape": 0.30528138528138526
+        },
+        "seasonal_naive_7d": {
+          "days": 28,
+          "mae_units": 107.71428571428571,
+          "rmse_units": 131.40341374126146,
+          "wape": 0.26112554112554115
+        }
+      }
+    },
+    {
+      "phase": "holdout",
+      "origin": "2026-03-27",
+      "first_day": "2026-03-28",
+      "last_day": "2026-04-24",
+      "scores": {
+        "moving_average_28d": {
+          "days": 28,
+          "mae_units": 186.60714285714286,
+          "rmse_units": 199.81839969618127,
+          "wape": 0.6838110195000654
+        },
+        "seasonal_naive_7d": {
+          "days": 28,
+          "mae_units": 94.10714285714286,
+          "rmse_units": 116.33464660194744,
+          "wape": 0.34485015050386075
+        }
+      }
+    }
+  ],
+  "source_sales_sha256": "c00e50ee1cdeb26de33a582367aab1e1c66ff107c55a375f0d04805b47e0af9e"
+}

@@ -4,7 +4,7 @@
 
 O AisleFlow foi criado para equipes de planejamento de varejo decidirem onde agir antes que ruptura ou excesso apareçam no resultado financeiro. A base Mendeley foi escolhida por combinar transações e estoques licenciados entre lojas, produtos, categorias, divisões e canais, criando um problema real de reconciliação de granularidade.
 
-A arquitetura separa vendas de estoque, usa DuckDB e dbt para transformações reproduzíveis, Parquet para entrega compacta e React com DuckDB-WASM no navegador. A demo pode ser hospedada sem custo fixo e ainda representa um caminho real para integração com ERP.
+O [pipeline Python/DuckDB](../pipeline/CONTEXT.md) gera Parquets separados de vendas e estoque. O aplicativo estático em React consulta esses arquivos com DuckDB-WASM. A [projeção dbt](../models/mart_inventory_risk.sql) é separada dessa construção. Comece pelos [dois exemplos de loja–produto](DEMO_GUIDE.md#dois-saldos-duas-decisões).
 
 ## Fluxo de uso
 
@@ -21,20 +21,22 @@ A arquitetura separa vendas de estoque, usa DuckDB e dbt para transformações r
 
 | Indicador | Por que foi escolhido | Cálculo e granularidade | Interpretação correta |
 |---|---|---|---|
-| Vendas líquidas | Mede resultado comercial | Soma do valor de vendas nas linhas transacionais | Receita conforme lógica de devolução da fonte, não caixa recebido |
+| Vendas líquidas | Mede resultado comercial | Soma do valor de vendas nas linhas transacionais | Vendas registradas, inclusive valores negativos. O mart diário não identifica cada evento original; não é caixa recebido. |
 | Unidades vendidas | Liga valor à demanda física | Soma das quantidades | Volume; quantidades negativas podem representar devolução |
 | Transações | Mede atividade de compra | Soma da contagem de transações | Frequência, não clientes únicos |
 | Margem bruta | Adiciona qualidade econômica | (vendas - COGS) / vendas | Contribuição antes de despesas operacionais |
 | Estoque atual | Estabelece oferta disponível | Último estoque por loja-produto | Fotografia local, não disponibilidade de toda a rede |
-| Demanda média diária | Normaliza velocidade recente | Unidades dos últimos 28 dias / 28 | Sinal de planejamento |
-| Estoque-alvo | Explicita a premissa | Demanda diária × 14 dias | Meta de cenário, não política oficial |
+| Demanda média diária | Normaliza velocidade recente | Unidades com sinal nos últimos 28 dias corridos / 28 | Sinal de planejamento |
+| Estoque-alvo | Explicita a premissa | Demanda elegível × 14 dias, arredondada para cima | Meta de cenário, não política oficial |
 | Quantidade de reposição | Traduz a diferença em ação candidata | máximo entre alvo - atual e zero | Unidades sugeridas antes de restrições |
 | Posições em risco | Prioriza exceções | Loja-produto em ruptura, crítico ou baixo | Quantidade de posições, não de produtos |
-| Status de risco | Converte cobertura em estado | Ruptura; menos de 7 dias crítico; menos de 14 baixo; mais de 45 excesso; demais saudável | Triagem por regra |
+| Status de risco | Converte cobertura em estado | Ruptura; menos de 7 dias crítico; menos de 14 baixo; mais de 45 excesso; demais saudável | Saldos desconhecidos ou negativos têm tratamento anterior à regra de cobertura |
 | Lojas / Produtos / Linhas | Expõem escopo | Distintos e contagem da fonte | Cobertura dos dados |
 | Dias cobertos | Expõe profundidade histórica | Data máxima - mínima + 1 | Horizonte disponível |
 
-As comparações usam a metade anterior não sobreposta. Para risco, queda é favorável; para vendas, unidades, transações e margem, alta é favorável.
+Para vendas em 7, 30 ou 90 dias, a comparação usa o período anterior não sobreposto de igual duração, quando disponível. O estoque é uma fotografia; as janelas de vendas não permitem deduzir como o risco de estoque variou no tempo.
+
+**Conferência antes de simular.** Saldo negativo ou zero legado sem evidência não equivale a estoque disponível. Confira a quantidade física antes de usar um número como base de reposição. No [exemplo reproduzível](DEMO_GUIDE.md#dois-saldos-duas-decisões), uma cobertura de 6 unidades só valeria com saldo zero confirmado.
 
 ## Página por página
 
@@ -45,16 +47,16 @@ As comparações usam a metade anterior não sobreposta. Para risco, queda é fa
 - **Pulso de vendas:** detecta picos, sazonalidade, devoluções e quebras.
 - **Contribuição por divisão:** mostra onde está a maior exposição.
 - **Fila de prioridades:** exibe produto, loja, divisão, estoque atual, alvo, reposição e status.
-- **Ação:** começar por ruptura e crítico e validar prazo e fornecedor.
+- **Ação:** encaminhar saldos desconhecidos ou negativos para conferência e avaliar à parte as faltas elegíveis.
 
 ### 2. Previsão de Demanda
 
 - **Objetivo:** estimar o volume para os próximos 28 dias.
-- **Previsão-base:** média móvel transparente que venceu a tendência linear na validação de origem móvel.
+- **Previsão-base:** projeção pela média recente. Ela superou a tendência linear na próxima data de vendas observada, que nem sempre é o dia seguinte.
 - **Demanda por divisão:** localiza concentração.
 - **Contexto da previsão:** expõe evidências por categoria.
-- **Governança:** o candidato só substitui o baseline com melhora mínima de 5% no RMSE temporal; o resultado está em public/data/forecast_evaluation.json.
-- **Ação:** usar como faixa de planejamento, não como ordem baseada em ponto único.
+- **Governança:** a [avaliação da próxima data observada](../public/data/forecast_evaluation.json) e o [teste de 28 dias corridos](../public/data/forecast_horizon28.json) respondem a perguntas diferentes. O segundo favoreceu repetir a semana anterior nas três janelas finais; esse método não foi implantado no painel.
+- **Ação:** usar como referência de planejamento, não como intervalo de incerteza ou ordem de compra.
 
 ### 3. Risco de Estoque
 

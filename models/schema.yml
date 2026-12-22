@@ -1,15 +1,23 @@
 version: 2
 models:
   - name: mart_inventory_risk
-    description: Replenishment scenario at store and product grain.
+    description: Replenishment scenario per store/product; unknown inventory is not a zero balance.
     columns:
       - name: store
-        tests: [not_null]
+        data_tests: [not_null]
       - name: product_id
-        tests: [not_null]
-      - name: reorder_qty
-        tests: [not_null]
-      - name: risk_status
-        tests:
+        data_tests: [not_null]
+      - name: inventory_evidence
+        data_tests:
+          - not_null
           - accepted_values:
-              values: ['Out of stock', 'Critical', 'Low stock', 'Excess', 'Healthy']
+              arguments:
+                values: ['observed', 'missing', 'legacy_reported', 'legacy_zero_unverified']
+      - name: reorder_qty
+        description: Null if the inputs do not support a recommendation; zero if known inputs imply no gap.
+      - name: risk_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Out of stock', 'Critical', 'Low stock', 'Excess', 'Healthy', 'Unknown inventory', 'Review data']

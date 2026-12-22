@@ -10,18 +10,22 @@ Todas as divisões caíram: Scholar Footwear -39,0%, Femme Footwear -32,9% e Jun
 
 No histórico completo, Scholar Footwear gera US$ 7,34 milhões, 70,0% das vendas modeladas. Essa concentração explica por que seu movimento absoluto domina o resultado da rede, mas a queda generalizada mostra que o problema não está restrito a ela.
 
-O risco operacional imediato está no estoque: 35.724 linhas são classificadas como Excess (70,8%), enquanto 797 estão Out of stock e 541 Critical. A fila de risco contém valores negativos de estoque disponível, que precisam ser reconciliados antes de emitir um pedido.
+## Decisão de estoque
 
-Nota de qualidade: o mart de vendas contém linhas com vendas, unidades e COGS negativos, possivelmente devoluções ou ajustes, mas a fonte não documenta essa semântica explicitamente. As variáveis de demanda também contêm valores negativos em 114 a 133 linhas. Esses registros precisam ser classificados na origem antes do uso operacional; eles não são removidos silenciosamente do histórico.
+Das 50.447 posições loja–produto, **10.183 têm estoque desconhecido**: a versão antiga não distinguia saldo ausente de zero observado. Outras **699 exigem conferência** por apresentarem saldo conhecido ou demanda atual negativos. Nenhum desses dois grupos recebe quantidade de reposição. Entre as posições elegíveis, **102** apresentam déficit de cobertura de 14 dias (**138 unidades no cenário**): 84 posições com estoque baixo somam 87 unidades; 18 críticas somam 51. A fotografia não confirma nenhuma ruptura. Essas quantidades não representam vendas, economia nem pedidos.
+
+Há 260 posições com pelo menos um indicador negativo: unidades diárias no período atual ou anterior, ou valor das vendas recentes. Esse diagnóstico não representa outras 260 posições a somar à fila. O mart de vendas tem 5.827 linhas com vendas, unidades ou custo negativos; a fonte não identifica cada ocorrência como devolução ou ajuste. [Auditoria](DATA_AUDIT.md) · [Migração e limites da fotografia de estoque](SNAPSHOT_REBUILD.md).
 
 ## Decisão de previsão
 
-O baseline de média móvel de 28 dias continua selecionado. Em 270 observações de holdout temporal, alcançou RMSE 280,01 e WAPE 47,3%, enquanto o candidato de tendência linear alcançou RMSE 280,84 e WAPE 49,3%. O candidato não melhorou o baseline e não deve ser promovido.
+Há 326 datas com vendas observadas em 328 dias corridos; não há registros em 27/11/2025 e 25/12/2025. Na [avaliação da próxima data observada](../public/data/forecast_evaluation.json), a média móvel de 28 dias superou a tendência linear nas 270 observações de teste (RMSE de 280,01 contra 280,84 unidades; WAPE de 47,3% contra 49,3%).
+
+O [teste da rede para horizontes de 28 dias corridos](../public/data/forecast_horizon28.json) responde a outra pergunta. Repetir a semana anterior, método selecionado na fase de desenvolvimento, obteve WAPE de 36,43% contra 46,16% da média móvel nas três janelas finais. O método não foi implantado: são resultados retrospectivos da rede, não uma validação por loja ou produto.
 
 ## Sequência recomendada de ação
 
 1. Diagnosticar a queda generalizada de volume por loja, canal e sortimento ativo antes de alterar margem ou política de preço.
-2. Reconciliar estoque negativo e rupturas, começando pelos maiores volumes de reposição.
+2. Confirmar saldos desconhecidos por contagem física, reconciliar os negativos separadamente e só então avaliar o déficit de cobertura.
 3. Analisar estoque excessivo separadamente do risco de nível de serviço; não usar um único total para as duas decisões.
 4. Priorizar Scholar Footwear pelo impacto absoluto, preservando as taxas específicas de cada divisão.
 5. Usar a previsão de média móvel de 28 dias como sinal de planejamento, não como pedido automático.

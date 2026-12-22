@@ -1,79 +1,40 @@
 # AisleFlow Retail Planning
 
-A retail operations case for demand forecasting, inventory risk, and replenishment decisions across 40 stores and more than 2,300 products.
+**Which store–product shortage should a planner act on first?** A store with a **confirmed** zero and recent sales may need replenishment. Negative or unverified stock requires a count before a quantity can be proposed. This dashboard separates those decisions using historical sales and an inventory snapshot, not a live ERP.
 
-**[Open the live demo](https://aisleflow-retail-planning.pages.dev/)** · [Leia em português](README.pt-BR.md)
+**[Open the interactive dashboard](https://aisleflow-retail-planning.pages.dev/)** · [See the two worked examples](docs/DEMO_GUIDE.md#two-positions-two-actions) · [Português](README.pt-BR.md)
 
-## Documentation
+The public URL opens the deployed version; the screenshot below is historical, not evidence of the revised inventory counts. For changes on this branch, run the local bundle; a Git commit does not publish to Cloudflare.
 
-- [Analysis readout](docs/ANALYSIS_READOUT.md)
-- [Data audit](docs/DATA_AUDIT.md)
-- [Dashboard guide](docs/DASHBOARD_GUIDE.md)
-- [Quality review](docs/DASHBOARD_QUALITY_REVIEW.md)
+![Operations Command: retail planning scope, sales trends and exceptions](docs/images/en/operations-command.png)
 
-![AisleFlow Operations Command](docs/images/en/operations-command.png)
+## A one-minute review
 
-## Business problem
+1. In **Operations Command**, select **30 days** and leave division, store and channel unfiltered. Sales for 26 March–24 April 2026 were **$659,113**, down **37.4%** from **$1,053,127** in the preceding 30 days. These are historical periods in the dataset, not the last 30 days from today. [Analysis and caveats](docs/ANALYSIS_READOUT.md).
+2. Open **Inventory Risk**. Distinguish a negative balance from a missing stock observation rendered as zero in the older data product. Neither is a confirmed shortage. [Two store–product examples, including the arithmetic](docs/DEMO_GUIDE.md#two-positions-two-actions).
+3. In **Replenishment Simulator**, vary the coverage assumptions and compare the scenario. Supplier lead times, minimum order quantities and service targets are not given by the source. The result is **not a purchase order or a claim of savings**.
 
-Stock counts alone do not reveal where working capital or service level is at risk. AisleFlow combines recent demand velocity with current on-hand inventory to produce an exception queue and transparent replenishment scenarios.
+## What can be checked
 
-## Data
+| Question | Evidence |
+| --- | --- |
+| Does a more complex demand forecast earn its place? | For the [next observed sales date](public/data/forecast_evaluation.json), the linear trend did not beat the moving average on RMSE across 270 holdouts. For [28 calendar days](public/data/forecast_horizon28.json), repeating the prior week beat the average on the three final holdouts (WAPE 36.43% vs 46.16%). This benchmark did not change the dashboard model. |
+| At what grain are the decisions made? | [Published data](public/data/) contains 123,928 rows in the daily sales mart and 50,447 store–product inventory positions. Dates and channels describe sales; snapshot stock is not a historical channel balance. |
+| Where do the numbers come from? | [Source and data audit](docs/DATA_AUDIT.md), [metric catalog](docs/METRIC_CATALOG.md) and [browser interface contract](src/CONTEXT.md). Negative quantities or sales may be returns or adjustments; the published daily mart does not identify each underlying event. |
 
-- Source: [Retail Transactions and Stocks Data](https://data.mendeley.com/datasets/27x8mjm8k4/1), DOI `10.17632/27x8mjm8k4.1`.
-- License: CC BY 4.0; contributor Jimmy Smith.
-- 123,928 rows in the published daily sales mart and 50,447 store-product inventory-risk rows, covering 40 stores and 2,326 products.
-- Raw files stay outside Git; the demo contains only compact derived marts.
+## Run the dashboard locally
 
-## Decision experience
+With Node.js 22.12+ and npm, from the repository root:
 
-`Operations Command` → `Demand Forecast` → `Inventory Risk` → `Store & Category Explorer` → `Replenishment Simulator` → `Data Trust`
-
-Reorder quantities are scenarios based on configurable cover assumptions. They are never presented as executable purchase orders because supplier lead time, minimum order, and service targets are absent from the source.
-
-### Operations Lab
-
-Every page uses five complementary lenses instead of repeating the KPI cards. The command page covers:
-
-- **Priority** creates an owner-ready queue from risk severity and replenishment need.
-- **Coverage** compares visible on-hand stock with target stock and quantifies the gap.
-- **Drivers** attributes the change versus the previous window to divisions.
-- **Variability** measures demand stability with the coefficient of variation.
-- **Scenario** applies a transparent 12-day demand sensitivity; it is not a purchase order or forecast.
-
-The secondary labs are purpose-built: forecast accuracy, bias, variability, coverage and demand sensitivity; inventory severity and stock gaps; network contribution and rebalance; replenishment assumptions; and data completeness, integrity, reconciliation, and readiness.
-
-## Architecture
-
-`Mendeley CSV → Python/DuckDB → dbt marts → forecast validation → Parquet/JSON → React + ECharts`
-
-## Run locally
-
-```powershell
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-npm install
-python -m pipeline download
-python -m pipeline build
-python -m pipeline forecast-evaluate
+```bash
+npm ci
 npm run dev
 ```
 
-Validate with `python -m pipeline validate`, `pytest`, `npm test`, `npm run build`, and `npm run test:e2e`.
+Open the localhost URL printed by Vite. The checkout includes the prepared Parquet and JSON files; **no Python, raw CSV download, cloud account or database server is needed to start the demo**. Use `npm test` for frontend tests and `npm run build` for the production bundle.
 
-## Portfolio evidence
+**To rebuild or audit the data instead:** follow the [pipeline contract](pipeline/CONTEXT.md). Python and DuckDB produce the published Parquet/JSON from source CSVs. The browser queries the compact marts with DuckDB-WASM and renders the results with React and ECharts. The [dbt model](models/mart_inventory_risk.sql) is a separate projection, not the program that writes the browser's Parquet files.
 
-- Separate sales and inventory grains with store-product reconciliation.
-- Rolling-origin comparison between a 28-day moving average and a linear-trend candidate. The simpler baseline remains selected unless the candidate improves RMSE by at least 5%.
-- Transparent 14-day inventory-cover scenario.
-- Out-of-stock, critical, low-stock, healthy, and excess states.
-- Operational exception queue instead of decorative reporting.
-- Bilingual responsive application and visible data limitations.
+[Complete dashboard guide](docs/DASHBOARD_GUIDE.md) · [Quality review](docs/DASHBOARD_QUALITY_REVIEW.md) · [Contributor map](CONTEXT.md)
 
-## Client adaptation
-
-Production implementation would connect ERP sales, inventory snapshots, supplier lead times, service levels, and purchasing constraints. [Discuss a similar project](mailto:victorn198@outlook.com).
-
-See [Portuguese documentation](README.pt-BR.md), [analytical readout](docs/ANALYSIS_READOUT.md), [data audit](docs/DATA_AUDIT.md), [dashboard quality review](docs/DASHBOARD_QUALITY_REVIEW.md), [complete dashboard guide](docs/DASHBOARD_GUIDE.md), [metric catalog](docs/METRIC_CATALOG.md), and [demo guide](docs/DEMO_GUIDE.md).
-## Design innovation
-
-The **Replenishment Simulator** converts filtered demand and stock signals into an editable scenario. Lead time, safety-stock days, and demand variation change the recommendation immediately; the result is explicitly a planning scenario, not an automated purchase order.
+**Source:** Jimmy Smith, [Retail Transactions and Stocks Data, version 1](https://data.mendeley.com/datasets/27x8mjm8k4/1), DOI `10.17632/27x8mjm8k4.1`, CC BY 4.0. The sample covers 40 stores and 2,326 products. Raw files stay outside Git.
