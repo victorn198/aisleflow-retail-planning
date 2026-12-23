@@ -27,6 +27,8 @@ jobs:
           node-version: '24'
       - run: node --test tests/test_planning_opening.mjs
       - run: node tools/build-opening.mjs --check
+      - name: Reconcile raw fixtures, snapshot, UI and known bad implementations
+        run: python audit/verify_rules.py --prove-mutants
       - run: python -m pytest -q
       - run: python -m pipeline validate
       - name: Keep the distributed snapshot immutable during validation

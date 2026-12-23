@@ -1,0 +1,59 @@
+{
+  "version": "2026-12-23.1",
+  "input": {
+    "provenance": "reviewed legacy marts, NOT original source CSVs",
+    "sales_sha256": "c00e50ee1cdeb26de33a582367aab1e1c66ff107c55a375f0d04805b47e0af9e",
+    "risk_sha256": "3f177f54200f76d3eb18b6de8511835498209744ea08016ffb4e8e393ad2afa9"
+  },
+  "inventory": {
+    "id": "INV-1",
+    "grain": [
+      "store",
+      "product_id"
+    ],
+    "input_fields": [
+      "sale_date",
+      "units",
+      "inventory_evidence",
+      "reported_on_hand"
+    ],
+    "demand_days": 28,
+    "target_days": 14,
+    "exclude": [
+      "negative demand",
+      "negative stock",
+      "unknown balance",
+      "unverified legacy zero"
+    ],
+    "output": [
+      "on_hand",
+      "target_stock",
+      "reorder_qty",
+      "risk_status"
+    ]
+  },
+  "forecast": {
+    "id": "FC-1",
+    "grain": "network by actual calendar date",
+    "blocks": 9,
+    "days": 28,
+    "development_blocks": 6,
+    "rule": "exclude a block if ANY of its 28 input or 28 target dates are missing; do not insert zero; never train on target dates",
+    "models": [
+      "moving_average_28d",
+      "seasonal_naive_7d"
+    ]
+  },
+  "scope": [
+    "full network, 30 days",
+    "one store, 7 days",
+    "store × SKU, 7 days",
+    "no-such store, 7 days",
+    "all dates (no prior)"
+  ],
+  "boundary": "A separate synthetic CSV path exercises raw → mart → operational query; these fixtures do not authenticate the historical upstream workbook.",
+  "synthetic_csv_sha256": {
+    "stock.csv": "5d698b1bd81041c735ab72c0c89f707a34575a084b8d56a309c637f0081d852f",
+    "sales.csv": "adf3f4c1fcccc11af3849d486bc6c3043e4d65e6b3e8dbad1c83f8094bcbe31b"
+  }
+}

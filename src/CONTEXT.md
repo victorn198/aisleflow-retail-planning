@@ -7,3 +7,5 @@
 **Outputs.** Bilingual retail views, keyboard/touch drills and the locally built `dist/`. Local build and publishing are distinct. The [runtime recipe](../scripts/vendor/duckdb/README.md) pins its assets; build staging allowlists the reviewed outputs.
 
 **Check.** `npm ci && npm test && npm run build`, then `npx playwright install chromium && npm run test:e2e`. This exercises the built site, not the development server. For a managed local browser set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its full executable path. The [opening parity test](../tests/e2e/opening.spec.ts) checks prepared vs live results and blocks third-party requests; [keyboard/retry tests](../tests/e2e/decision-access.spec.ts) cover mobile and desktop.
+
+- Stakeholder-facing business definitions: `src/CalculationNotes.tsx`; audited examples: `tests/test_stakeholder_examples.py`; bilingual navigation: `tests/e2e/stakeholder.spec.ts`.
