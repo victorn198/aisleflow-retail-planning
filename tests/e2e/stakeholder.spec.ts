@@ -8,6 +8,8 @@ test('stakeholders can reproduce ratios, see restrictions, and distinguish curre
   await summary.focus(); await page.keyboard.press('Enter')
   await expect(notes).toContainText('659,112.86')
   await expect(notes).toContainText('382,558.68')
+  await expect(page.getByTestId('live-check')).toContainText('1,053,127.34')
+  await expect(page.getByTestId('live-check')).toContainText('10,183 unknown + 699 review')
   await expect(notes).toContainText('STR-1080 / PROD-100805')
   await expect(notes.getByRole('link',{name:'Inventory (Parquet)'})).toHaveAttribute('href','./data/mart_inventory_risk.parquet')
   await page.getByRole('button',{name:'PT',exact:true}).click()
