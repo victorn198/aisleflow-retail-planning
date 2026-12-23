@@ -12,3 +12,5 @@
 **Presentation gate:** [First-paint builder](tools/build-opening.mjs) → [source and browser tests](.github/workflows/quality.yml). A successful local build or draft PR is not a deployment.
 
 **Why this architecture?** [Measured first-paint decision and alternatives](docs/ARCHITECTURE_DECISION.md).
+
+**Independent numerical gate**: upstream-raw status and source hashes are explicit in [v1 rules](audit/stakeholder_rules.v1.json). Run `python audit/verify_rules.py --prove-mutants` before changing calculations; the same gate and UI check run in CI. New affected rules need an independently derived reference and a failing counterexample.
