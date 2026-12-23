@@ -18,13 +18,13 @@ const number = (value: number, format: Metric['format'], lang: Lang) => {
   return new Intl.NumberFormat(locale, { maximumFractionDigits: format === 'decimal' ? 1 : 0, notation: value > 999999 ? 'compact' : 'standard' }).format(value)
 }
 
-export function MetricCard({ metric, lang, prior, comparisonAvailable = true }: { metric: Metric; lang: Lang; prior: string; comparisonAvailable?: boolean }) {
+export function MetricCard({ metric, lang, prior, comparisonAvailable = true, valueAvailable = true }: { metric: Metric; lang: Lang; prior: string; comparisonAvailable?: boolean; valueAvailable?: boolean }) {
   const delta = metric.previous === 0 ? 0 : (metric.value - metric.previous) / Math.abs(metric.previous)
   const good = metric.improvement === 'up' ? delta >= 0 : delta <= 0
   const Icon = delta >= 0 ? ArrowUpRight : ArrowDownRight
   return <article className="metric-card">
     <div className="metric-label"><span>{metric.label[lang]}</span><Database size={15} aria-hidden="true" /></div>
-    <strong>{number(metric.value, metric.format, lang)}</strong>
+    <strong>{valueAvailable ? number(metric.value, metric.format, lang) : '—'}</strong>
     {comparisonAvailable ? <div className={`delta ${good ? 'good' : 'bad'}`}><Icon size={15} /><span>{number(Math.abs(delta), 'percent', lang)}</span><small>{prior}</small></div> : <div className="delta neutral"><span>—</span><small>{prior}</small></div>}
   </article>
 }

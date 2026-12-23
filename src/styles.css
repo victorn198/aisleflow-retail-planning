@@ -31,3 +31,8 @@ body{background:#f4f7f5}.brand-mark{border-radius:6px;background:#12372e}.topbar
 .drillbar>span{scroll-margin-top:100px}
 
 .snapshot-exclusions{display:block;margin-top:4px;color:#75420a;font-weight:600}
+
+.calc-notes{margin:1rem 0;padding:.8rem 1.1rem;border:1px solid #b9cccb;border-radius:.65rem;background:#f7fbfa;color:#193634;line-height:1.55;overflow-wrap:anywhere}
+.calc-notes summary{cursor:pointer;font-weight:700;min-height:2.75rem;align-content:center}
+.calc-notes summary:focus-visible,.calc-notes a:focus-visible{outline:3px solid #0e7871;outline-offset:3px}
+.calc-notes h3{margin:1.3rem 0 .25rem}.calc-notes p{max-width:80ch;margin:.5rem 0}.calc-files a{color:#075c56;text-decoration:underline}
